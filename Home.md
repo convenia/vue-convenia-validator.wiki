@@ -10,4 +10,4 @@ This wiki contains additional information about the inner workings and the API o
 
 • If you want to do more advanced stuff with you forms, like rules that change according to the value of other fields in the form or dynamically create your own validation rules, take a look a our Advanced Rules guide (coming soon)
 
-• Now, if you're brave, your team hasn't given up on this lib yet and you want to help maintain it, we have a section dedicated to the structure of the lib and how it works internally. (coming soon)
+• Now, if you're brave, your team hasn't given up on this lib yet and you want to help maintain it ~~read the code~~

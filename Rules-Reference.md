@@ -32,10 +32,11 @@ field will also become `true`, otherwise it will return `false`, and its `valid`
 flag also becomes `false`. Each of these rules are declared as objects with
 two properties:
 
-  • `validate:` The actual function that will test the input and validate it.
-
-  • `message:` The error default message that will be added to the field flags
-  if the `validate` function returns `false`.
+```ts
+{ validate: 'The actual function that will test the input and validate it.'
+, message: 'The default error message that will be added to the field flags if the `validate` function returns `false`.'
+}
+```
 
 Also, when you use an object to describe the validations rules of a field, keep
 in mind that these object must contain the name of the rule, and the arguments

@@ -173,3 +173,7 @@ Now let's go through each of these four possibilities and what they mean:
   state of the form and the validation state of each field (we'll go into that later),
   so you can dinamically change the validation rules of a field according to the
   state of the form, among other things.
+
+That's basically it for field rules, we'll go into much more detail about all
+the cool stuff you can do with them in a dedicated page about each rule
+and types of rules.

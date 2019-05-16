@@ -357,7 +357,7 @@ _**Example:**_
 
 ```ts
 validations: {
-  fieldOne: 'minLength:5,
+  fieldOne: 'minLength:5',
   fieldTwo: ['minLength:10'],
   fieldThree: { minLength: 20 }
 }

@@ -39,8 +39,8 @@ two properties:
 ```
 
 There are two ways to pass arguments to a rule, you can either pass them
-using the string notation `<ruleName>:<arguments>`, which would translate to:
-`randomRule:112,'potato'`, or `dateFormat:MM/DD/YYYY`. Or you can use the
+using the string notation `'<ruleName>:<arguments>'`, which would translate to:
+`'randomRule:112,"potato"'`, or `'dateFormat:MM/DD/YYYY'`. Or you can use the
 object notation, where you simply pass the argument as the value of the
 rule: `{ <ruleName>: <argument> }` or `{ <ruleName>: [<arguments>...] }`.
 

@@ -38,6 +38,12 @@ two properties:
 }
 ```
 
+There are two ways to pass arguments to a rule, you can either pass them
+using the string notation `<ruleName>:<arguments>`, which would translate to:
+`randomRule:112,'potato'`, or `dateFormat:MM/DD/YYYY`. Or you can use the
+object notation, where you simply pass the argument as the value of the
+rule: `{ <ruleName>: <argument> }` or `{ <ruleName>: [<arguments>...] }`.
+
 Also, when you use an object to describe the validations rules of a field, keep
 in mind that these object must contain the name of the rule, and the arguments
 it accepts, for rules that do not accept any extra arguments (except for the

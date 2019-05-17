@@ -8,6 +8,4 @@ This wiki contains additional information about the inner workings and the API o
 
 • We'll have sections describing the whole external [API](https://github.com/convenia/vue-convenia-validator/wiki/API-Reference) of the validator, describing which public function and it does.
 
-• If you want to do more advanced stuff with you forms, like rules that change according to the value of other fields in the form or dynamically create your own validation rules, take a look a our Advanced Rules guide (coming soon)
-
 • Now, if you're brave, your team hasn't given up on this lib yet and you want to help maintain it ~~read the code~~

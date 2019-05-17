@@ -117,7 +117,6 @@ states etc. Basically I can have `formOne.fieldOne` and `formTwo.fieldOne`,
 on the same componente and these two formularies will be validated
 separately (you can't have two scopes with the same name of course).
 
-
 That's basically what the type signature of `FormTemplate` means, you can
 either have an object with scopes (e.g. `{ formOne: { field: '', ... }, formTwo: { field: '' , ... }, ... }`), or an object with the rules of
 each field directly, but it has to match the structure of the `data`
@@ -177,3 +176,159 @@ Now let's go through each of these four possibilities and what they mean:
 That's basically it for field rules, we'll go into much more detail about all
 the cool stuff you can do with them in a dedicated page about each rule
 and types of rules.
+
+### Scopes and template structure
+
+It's important to note that each `input` field in your template must have a
+`name` property that corresponds to the variable name in the `data`. For example:
+
+```vue
+<template>
+  <form>
+    <input name="fieldOne" type="text">
+  </form>
+</template>
+
+<script>
+
+export default {
+  data: () => ({
+    fieldOne: ''
+  })
+}
+</script>
+```
+
+And for each `scope` you have, each form in your template must also have
+a corresponding `name` property:
+
+```vue
+<template>
+  <div>
+    <form name="formOne">
+      <input name="fieldOne" type="text">
+    </form>
+
+    <form name="formTwo">
+      <input name="fieldOne" type="text">
+    </form>
+  </div>
+</template>
+
+<script>
+
+export default {
+  data: () => ({
+    formOne: { fieldOne: '' },
+    formTwo: { fieldOne: '' },
+  })
+}
+</script>
+```
+
+### Validation flags
+
+Once you declare the validation rules for each of your fields, the `validator`
+will initialize these rules, look for the correspoding elements in the DOM,
+and trigger each the field validation whenever it changes.
+
+At this point, the validation of your forms should be working, and you'll have
+a `$validations` computed object accessible from the componente where you
+registered the `FormValidator` mixin, this computed object contains the
+validation state for each field of each form you have registered for validation.
+
+Assuming we have registered our field validations in our component like this:
+
+```ts
+export default {
+  data: () => ({
+    formOne: {
+      fieldOne: '',
+      fieldTwo: '',
+    },
+    formTwo: {
+      fieldOne: "I'm filthy",
+      fieldTwo: ''
+    }
+  }),
+
+  validations: {
+    formOne: {
+      fieldOne: 'required',
+      fieldTwo: 'dateFormat'
+    },
+
+    formTwo: {
+      fieldOne: 'numeric',
+      fieldTwo: 'pis'
+    }
+  },
+
+  methods: {
+    ...
+  }
+}
+```
+
+Our `$validations` computed object will look like this:
+
+```ts
+{
+  formOne: {
+    fieldOne: {
+      pristine: true,
+      dirty: false,
+      changed: false,
+      touched: false,
+      valid: false,
+      errors: []
+    },
+    fieldTwo: {
+      pristine: true,
+      dirty: false,
+      changed: false,
+      touched: false,
+      valid: false,
+      errors: []
+    }
+  },
+
+  formTwo: {
+    fieldOne: {
+      pristine: false,
+      dirty: true,
+      changed: false,
+      touched: false,
+      valid: false,
+      errors: []
+    },
+    fieldTwo: {
+      pristine: true,
+      dirty: false,
+      changed: false,
+      touched: false,
+      valid: false,
+      errors: []
+    }
+  }
+}
+```
+
+For each field of each form, the `validator` will generate this flags and update
+them whenever the field's value changes. Heres what each of these flags mean:
+
+```ts
+{ pristine: 'True if the value of the field is empty, false otherwise.'
+, dirty: 'True if the value of the field is not empty, false otherwise.'
+, changed: 'True if the current value of the field is different from its initial value, false otherwise.'
+, touched: 'Becomes True once the `blur` event triggers for the respective field element.'
+, valid: 'True if all the validation rules applied to this field pass without errors, false otherwise.'
+, errors: 'An array of error messages, each validation rule registered to this field that fails the, will add it"s default error message to this array.'
+}
+```
+
+I think that's it for the basics (i know its a lot sorry), for even more in-depth
+information about the API, checkout our
+[API Reference](https://github.com/convenia/vue-convenia-validator/wiki/API-Reference),
+for more information about each rule and how they work, see the
+[Rules Reference](https://github.com/convenia/vue-convenia-validator/wiki/Rules-Reference).
